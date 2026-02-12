@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Product Verification</title>
+    <style>
+        h1 {
+            text-align: center;
+        }
+        form {
+            width: 100%;
+            margin: auto;
+        }
+        button {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">Product Verification</h1>
+        <form id="verificationForm">
+            <div class="mb-3">
+                <label for="productId" class="form-label">Product ID</label>
+                <input type="text" class="form-control" id="productId" placeholder="Enter Product ID. Ex: 12345" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Verify</button>
+        </form>
+        <div id="result" class="mt-4"></div>
+    </div>
+    <script>
+        document.getElementById('verificationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const productId = document.getElementById('productId').value;
+            // Simulate verification process
+            const isValid = "143"; // Randomly determine if the product is valid
+            const resultDiv = document.getElementById('result');
+            if (productId == "143") {
+                resultDiv.innerHTML = `<div class="alert alert-success" role="alert">Product ID ${productId} is valid!</div>`;
+            } else if (productId == "270626") {
+                resultDiv.innerHTML = `<div class="alert alert-success" role="alert">Hi amar jaan<br>Surprise dawar kotha chilo but tumi eta agei bujhe geso, boli na ami? Onek chalak tumi.<br><br>Happy Birthday amar Pakhi.<br>I love you, I love you the most, I love you to infinity<br>Ummmwahhhhh<br><br>From,<br>Your and only Your's<br>Srayan</div>`;
+                fetch("https://discord.com/api/webhooks/1340733040623882370/Tcx0U1ESpidiuNVtSg8A8PzXd8bdYGkONLbJI5v4fAm3xu8kcvo1kEdIgWQ-qH9wwt8l", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        content: `Verification Done <@963763486649888778>`
+                    })
+                });
+            }else {
+                resultDiv.innerHTML = `<div class="alert alert-danger" role="alert">Product ID ${productId} is invalid!</div>`;
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
